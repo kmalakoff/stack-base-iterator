@@ -1,5 +1,5 @@
 const assert = require('assert');
-const createIterator = require('../lib/createIterator.cjs');
+const createIterator = require('../lib/create-iterator.cjs');
 
 describe('exports .cjs', () => {
   it('concurrency 1', (done) => {

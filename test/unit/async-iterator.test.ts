@@ -1,8 +1,8 @@
 import assert from 'assert';
 import Pinkie from 'pinkie-promise';
-import createIterator from '../lib/createIterator.cjs';
+import createIterator from '../lib/create-iterator.cjs';
 
-describe('asyncAwait', () => {
+describe('asyncIterator', () => {
   if (typeof Symbol === 'undefined' || !Symbol.asyncIterator) return;
   (() => {
     // patch and restore promise
@@ -20,10 +20,8 @@ describe('asyncAwait', () => {
     it('concurrency 1', async () => {
       const iterator = createIterator([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
       const results: number[] = [];
-      let value = await iterator.next();
-      while (!value.done) {
-        results.push(value.value);
-        value = await iterator.next();
+      for await (const value of iterator) {
+        results.push(value);
       }
 
       assert.deepEqual(results, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);

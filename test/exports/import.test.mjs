@@ -1,5 +1,5 @@
 import assert from 'assert';
-import createIterator from '../lib/createIterator.cjs';
+import createIterator from '../lib/create-iterator.cjs';
 
 describe('exports ', () => {
   it('concurrency 1', (done) => {

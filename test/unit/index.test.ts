@@ -1,7 +1,7 @@
 import assert from 'assert';
 import Pinkie from 'pinkie-promise';
 import { defer } from '../../src/lib/defer.ts';
-import createIterator from '../lib/createIterator.cjs';
+import createIterator from '../lib/create-iterator.cjs';
 
 const MAX_STACK = 100000;
 

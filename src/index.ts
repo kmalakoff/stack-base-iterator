@@ -2,8 +2,8 @@ import compat from 'async-compat';
 import nextCallback from 'iterator-next-callback';
 import { createProcessor } from 'maximize-iterator';
 import Pinkie from 'pinkie-promise';
-import LinkedList from './LinkedList.ts';
 import { defer } from './lib/defer.ts';
+import LinkedList from './linked-list.ts';
 
 import type { EachDoneCallback, EachFunction, ForEachOptions, ProcessCallback, Processor, ProcessorOptions, StackOptions, ValueCallback } from './types.ts';
 
@@ -14,7 +14,7 @@ const root = typeof window === 'undefined' ? global : window;
 // biome-ignore lint/suspicious/noShadowRestrictedNames: Legacy
 const Symbol: SymbolConstructor = typeof root.Symbol === 'undefined' ? ({ asyncIterator: undefined } as unknown as SymbolConstructor) : root.Symbol;
 
-export { default as LinkedList } from './LinkedList.ts';
+export { default as LinkedList } from './linked-list.ts';
 export type * from './types.ts';
 export default class StackBaseIterator<T, TReturn = unknown, TNext = unknown> implements AsyncIterableIterator<T, TReturn, TNext> {
   protected done: boolean;
